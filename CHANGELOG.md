@@ -2,6 +2,10 @@
 
 ## Upgrading
 
+- Headplane's single sign-on now applies Headscale's `oidc.allowed_domains`, `oidc.allowed_groups` and `oidc.allowed_users` whenever Headplane can read Headscale's config. Check that everyone who signs in to Headplane passes them. With `allowed_groups`, add `groups` to Headplane's `oidc.scope` if the provider only sends that claim when asked, or nobody but the owner gets in.
+- Auditors and viewers can no longer change the tags, routes, key expiry or owner of their own machines. Give anyone who needs to a role that manages machines, such as IT admin.
+- With `oidc.disable_api_key_login`, API keys are refused while single sign-on works. Anyone who still signs in with an API key needs an SSO account instead.
+
 - Native installations must use Node.js 24.22.1 or newer in the supported Node 24 line and Go 1.27.3 or newer, then rebuild the agent, to retain upstream 0.8.2 certificate-security fixes.
 
 - DNS records are only read from and written to the file in Headscale's `dns.extra_records_path`. Records listed inline under `dns.extra_records` show as read-only, so move them into the file to keep editing them.
@@ -41,6 +45,14 @@
 - The Access Control file editor now formats HuJSON, preserves comments while formatting, and shows syntax errors before an invalid policy can be saved.
 
 ## Fixes
+
+- Auditors, viewers and members could change anything about their own machines by submitting the form directly, including tags, which can grant a machine more access in the policy. Now auditors and viewers can only rename, expire and remove their own machines, and members can't manage machines at all.
+- A tagged machine no longer counts as belonging to the user who registered it. On Headscale 0.28, that user could still manage it, because Headscale keeps reporting them as its owner.
+- Auditors and viewers can no longer add tags to the auth keys they create for themselves. The tags field is hidden for them, and tags need permission to create keys for anyone.
+- `oidc.disable_api_key_login` now refuses API keys at sign-in, not only on the page. Previously it hid the field, but a submitted key still signed in. API keys still work while single sign-on is unavailable.
+- Headplane's single sign-on now applies Headscale's sign-in restrictions, as the **Sign-in restrictions** page already said it did. Previously anyone the provider let in could get a Headplane account. The owner is always let through, so a restriction can't lock them out (via [#688](https://github.com/tale/headplane/pull/688)).
+- The agent skips machines without addresses and keeps syncing the rest.
+- The agent now trusts the extra certificate authorities configured for Headplane while retaining system roots for public relays.
 
 - The agent, container healthcheck, shell helper, and Browser SSH use Go 1.27.4, including its security fixes.
 - Relay selection works behind HTTPS reverse proxies that preserve the public host and port.

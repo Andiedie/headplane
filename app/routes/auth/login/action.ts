@@ -2,7 +2,7 @@ import { redirect } from "react-router";
 
 import { translate } from "~/i18n";
 import { getLocale } from "~/i18n/locale.server";
-import { authContext, headscaleContext } from "~/server/context";
+import { appConfigContext, authContext, headscaleContext, oidcContext } from "~/server/context";
 import { headscaleErrorMessage, isDataWithApiError } from "~/server/headscale/api/error-client";
 import log from "~/utils/log";
 
@@ -12,6 +12,19 @@ export async function loginAction({ request, context }: Route.LoaderArgs) {
   const auth = context.get(authContext);
   const headscale = context.get(headscaleContext);
   const locale = await getLocale(request);
+
+  // SSO being down is the way back in, which is also when the form shows.
+  const config = context.get(appConfigContext);
+  const oidc = context.get(oidcContext);
+  if (config.oidc?.disable_api_key_login && oidc.state === "enabled") {
+    const discovery = await oidc.value.discover();
+    if (discovery.ok) {
+      return {
+        success: false,
+        message: translate(locale, "errors.apiKeyLoginDisabled"),
+      };
+    }
+  }
 
   const formData = await request.formData();
   const apiKey = formData.has("api_key") ? String(formData.get("api_key")).trim() : undefined;

@@ -12,6 +12,7 @@ import { SubnetTag } from "~/components/tags/Subnet";
 import { TailscaleSSHTag } from "~/components/tags/TailscaleSSH";
 import Tooltip from "~/components/tooltip";
 import { useI18n } from "~/i18n/react";
+import type { NodeAccess } from "~/server/web/auth";
 import type { User } from "~/types";
 import { copyToClipboard } from "~/utils/copy";
 import * as hinfo from "~/utils/host-info";
@@ -28,7 +29,7 @@ interface Props {
   isAgent?: boolean;
   latestVersion?: string;
   magic?: string;
-  isDisabled?: boolean;
+  access: NodeAccess;
   existingTags?: string[];
   policyTags?: string[];
   supportsNodeOwnerChange: boolean;
@@ -41,7 +42,7 @@ export default function MachineRow({
   isAgent,
   latestVersion,
   magic,
-  isDisabled,
+  access,
   existingTags,
   policyTags,
   supportsNodeOwnerChange,
@@ -181,7 +182,7 @@ export default function MachineRow({
         <MenuOptions
           existingTags={existingTags}
           policyTags={policyTags}
-          isDisabled={isDisabled}
+          access={access}
           magic={magic}
           node={node}
           users={users}

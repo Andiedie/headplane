@@ -38,6 +38,14 @@ function getErrorMessage(code: string) {
           <Trans id="auth.oidc.authFailed" />
         </p>
       );
+
+    case "error_not_allowed":
+      return (
+        <p>
+          <Trans id="auth.oidc.notAllowed" />
+        </p>
+      );
+
     default:
       return (
         <p>

@@ -77,6 +77,13 @@ export const authKeysAction = createAction({
           });
         }
 
+        // A tag would grant the machine that tag's access in the policy.
+        if (tags.length > 0 && !canGenerateAny) {
+          throw new ActionError("You don't have permission to add tags to auth keys.", 403, {
+            key: "errors.authKeyTagDenied",
+          });
+        }
+
         if (user) {
           await requireOwnUser(user);
         }

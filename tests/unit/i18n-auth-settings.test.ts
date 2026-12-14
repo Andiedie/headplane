@@ -1,4 +1,4 @@
-import { createElement, type ReactElement } from "react";
+import { cloneElement, createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -60,6 +60,7 @@ describe("Auth, Settings and Browser SSH locale behavior", () => {
 
   it("translates login errors while preserving the password field protocol", () => {
     const loaderData: Parameters<typeof Login>[0]["loaderData"] = {
+      isApiKeyLoginEnabled: true,
       isCookieSecureEnabled: false,
       isOidcConnectorEnabled: false,
       oidcErrorCodes: [],
@@ -95,6 +96,20 @@ describe("Auth, Settings and Browser SSH locale behavior", () => {
     expect(chinese).toContain('name="api_key"');
     expect(chinese).toContain('type="password"');
     expect(chinese).toContain('placeholder="hskey-api-…"');
+
+    const sso = cloneElement(page, {
+      loaderData: {
+        ...loaderData,
+        isApiKeyLoginEnabled: false,
+        isOidcConnectorEnabled: true,
+        urlState: "error_not_allowed",
+      },
+    });
+    const restricted = render(sso, "zh-CN");
+    expect(restricted).not.toContain('name="api_key"');
+    expect(text(restricted)).toContain("使用 SSO 继续");
+    expect(text(restricted)).toContain("此账户不允许登录");
+    expect(text(render(sso))).toContain("This account isn't allowed to sign in");
   });
 
   it("renders auth key times in the selected locale without translating key bytes or tags", () => {

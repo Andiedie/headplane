@@ -139,18 +139,22 @@ function AuthKeyFields({ users, selfServiceOnly, currentUser }: AuthKeyFieldsPro
             required
           />
         ))}
-      {tags.map((tag) => (
-        <input key={tag} name="tags" type="hidden" value={tag} />
-      ))}
-      <TokenList
-        emptyText={t(isTagOnly ? "settings.keys.requireTag" : "settings.keys.noTags")}
-        label={t("settings.keys.tags")}
-        normalize={(value) => (value.startsWith("tag:") ? value : `tag:${value}`)}
-        onChange={setTags}
-        placeholder="tag:server"
-        validate={(value) => /^tag:\S+$/.test(value)}
-        values={tags}
-      />
+      {!selfServiceOnly && (
+        <>
+          {tags.map((tag) => (
+            <input key={tag} name="tags" type="hidden" value={tag} />
+          ))}
+          <TokenList
+            emptyText={t(isTagOnly ? "settings.keys.requireTag" : "settings.keys.noTags")}
+            label={t("settings.keys.tags")}
+            normalize={(value) => (value.startsWith("tag:") ? value : `tag:${value}`)}
+            onChange={setTags}
+            placeholder="tag:server"
+            validate={(value) => /^tag:\S+$/.test(value)}
+            values={tags}
+          />
+        </>
+      )}
       <NumberInput
         defaultValue={90}
         label={t("settings.keys.expiryDays")}

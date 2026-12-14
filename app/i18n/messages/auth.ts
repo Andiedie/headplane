@@ -35,6 +35,8 @@ export const en = {
     "Unable to complete SSO login due to missing or invalid session data. Ensure that your Headplane cookie configuration is correct and that your browser is accepting cookies.",
   "auth.oidc.noSubject":
     "The SSO provider did not return a valid user identifier. Please ensure your SSO provider is correctly configured to provide the {claim} claim.",
+  "auth.oidc.notAllowed":
+    "This account isn't allowed to sign in. Ask an administrator to check the sign-in restrictions.",
   "auth.oidc.authFailed":
     "Authentication with the SSO provider failed. Please try again later. Headplane logs may provide more information.",
   "auth.oidc.unknown":
@@ -89,6 +91,7 @@ export const zhCN = {
     "会话数据缺失或无效，无法完成 SSO 登录。请确认 Headplane 的 Cookie 配置正确，并且浏览器允许 Cookie。",
   "auth.oidc.noSubject":
     "SSO 提供方未返回有效的用户标识。请确认 SSO 提供方已正确配置，以提供 {claim} 声明。",
+  "auth.oidc.notAllowed": "此账户不允许登录，请联系管理员检查登录限制。",
   "auth.oidc.authFailed": "SSO 提供方认证失败。请稍后重试。Headplane 日志中可能有更多信息。",
   "auth.oidc.unknown": "OIDC 认证过程中发生未知错误。请稍后重试。",
   "auth.oidc.unavailable": "单点登录暂不可用",
